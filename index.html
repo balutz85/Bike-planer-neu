@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🚴 Bike Wind Planner</title>
+
+<meta name="theme-color" content="#0f2a4d">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+
+--bg1:#071524;
+--bg2:#12345a;
+
+--card:
+rgba(255,255,255,.08);
+
+--card2:
+rgba(255,255,255,.05);
+
+--gold:#f4c76b;
+
+--green:#2ecc71;
+--yellow:#f1c40f;
+--orange:#e67e22;
+--red:#e74c3c;
+
+}
+
+body{
+
+font-family:
+-apple-system,
+BlinkMacSystemFont,
+"Segoe UI",
+sans-serif;
+
+background:
+linear-gradient(
+180deg,
+var(--bg1),
+var(--bg2)
+);
+
+color:white;
+
+min-height:100vh;
+
+}
+
+.container{
+
+max-width:1100px;
+
+margin:auto;
+
+padding:20px;
+
+}
+
+header{
+
+margin-bottom:25px;
+
+}
+
+header h1{
+
+font-size:2rem;
+
+margin-bottom:5px;
+
+}
+
+header p{
+
+color:var(--gold);
+
+}
+
+.hero{
+
+background:var(--card);
+
+border-radius:30px;
+
+padding:25px;
+
+display:flex;
+
+justify-content:space-between;
+
+gap:20px;
+
+backdrop-filter:blur(12px);
+
+border:1px solid
+rgba(244,199,107,.2);
+
+margin-bottom:25px;
+
+}
+
+.hero-left{
+
+flex:1;
+
+}
+
+.hero-label{
+
+font-size:.8rem;
+
+letter-spacing:3px;
+
+color:var(--gold);
+
+margin-bottom:10px;
+
+}
+
+.hero h2{
+
+font-size:2rem;
+
+margin-bottom:10px;
+
+}
+
+.big-wind{
+
+font-size:5rem;
+
+font-weight:700;
+
+color:var(--gold);
+
+line-height:1;
+
+}
+
+.wind-description{
+
+font-size:1rem;
+
+margin-top:5px;
+
+}
+
+.hero-icon{
+
+font-size:6rem;
+
+display:flex;
+
+align-items:center;
+
+}
+
+.stars{
+
+margin-top:15px;
+
+font-size:1.3rem;
+
+color:#ffd95f;
+
+}
+
+.score{
+
+font-size:1.2rem;
+
+margin-top:5px;
+
+}
+
+.hero-info{
+
+margin-top:15px;
+
+display:grid;
+
+gap:8px;
+
+}
+
+.hero-summary{
+
+margin-top:15px;
+
+opacity:.9;
+
+line-height:1.5;
+
+}
+
+.ranking{
+
+display:grid;
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:15px;
+
+margin-bottom:25px;
+
+}
+
+.rank-card{
+
+background:var(--card2);
+
+padding:20px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+.rank-card h3{
+
+margin-bottom:10px;
+
+}
+
+.rank-score{
+
+font-size:1.5rem;
+
+font-weight:700;
+
+color:var(--gold);
+
+}
+
+.forecast{
+
+background:var(--card);
+
+padding:20px;
+
+border-radius:25px;
+
+}
+
+.forecast h2{
+
+margin-bottom:15px;
+
+}
+
+.day{
+
+background:var(--card2);
+
+padding:15px;
+
+border-radius:15px;
+
+margin-bottom:10px;
+
+}
+
+.day-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+cursor:pointer;
+
+}
+
+.day-header strong{
+
+font-size:1rem;
+
+}
+
+.day-meta{
+
+margin-top:10px;
+
+font-size:.95rem;
+
+opacity:.9;
+
+line-height:1.6;
+
+}
+
+.progress{
+
+height:10px;
+
+background:#1d3557;
+
+border-radius:999px;
+
+overflow:hidden;
+
+margin-top:10px;
+
+}
+
+.progress-fill{
+
+height:100%;
+
+border-radius:999px;
+
+}
+
+.green{
+background:var(--green);
+}
+
+.yellow{
+background:var(--yellow);
+}
+
+.orange{
+background:var(--orange);
+}
+
+.red{
+background:var(--red);
+}
+
+.details{
+
+display:none;
+
+margin-top:12px;
+
+padding:12px;
+
+background:
+rgba(0,0,0,.15);
+
+border-radius:12px;
+
+}
+
+.details-row{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:4px 0;
+
+}
+
+.details-title{
+
+margin-bottom:10px;
+
+font-weight:700;
+
+}
+
+.wind-class{
+
+margin-top:8px;
+
+font-weight:700;
+
+}
+
+hr{
+
+border:none;
+
+height:1px;
+
+background:
+rgba(255,255,255,.15);
+
+margin:10px 0;
+
+}
+
+@media(max-width:800px){
+
+.hero{
+
+flex-direction:column;
+
+}
+
+.hero-icon{
+
+font-size:4rem;
+
+}
+
+.big-wind{
+
+font-size:4rem;
+
+}
+
+.ranking{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>
+🚴 Bike Wind Planner
+</h1>
+
+<p>
+Schernberg · Kyffhäuserkreis
+</p>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-left">
+
+<div class="hero-label">
+BESTE TOUR DER NÄCHSTEN 7 TAGE
+</div>
+
+<h2 id="bestDestination">
+Lade Daten...
+</h2>
+
+<div id="bestDay">
+-
+</div>
+
+<div
+id="bestWind"
+class="big-wind">
+
+--
+
+</div>
+
+<div
+id="bestWindText"
+class="wind-description">
+
+-
+
+</div>
+
+<div
+id="bestStars"
+class="stars">
+
+★★★★★
+
+</div>
+
+<div
+id="bestScore"
+class="score">
+
+-
+
+</div>
+
+<div class="hero-info">
+
+<div id="bestTemp">
+🌡 -
+</div>
+
+<div id="bestRain">
+☔ -
+</div>
+
+<div id="bestDistance">
+📏 -
+</div>
+
+<div id="bestRideTime">
+🚴 -
+</div>
+
+</div>
+
+<div
+id="bestSummary"
+class="hero-summary">
+
+Lade Wetterdaten...
+
+</div>
+
+</div>
+
+<div
+id="bestIcon"
+class="hero-icon">
+
+☀️
+
+</div>
+
+</section>
+
+<section class="ranking">
+
+<div class="rank-card">
+
+<h3>Dortmund</h3>
+
+<div
+id="scoreDortmund"
+class="rank-score">
+
+-
+
+</div>
+
+<div>337 km</div>
+
+</div>
+
+<div class="rank-card">
+
+<h3>Dresden</h3>
+
+<div
+id="scoreDresden"
+class="rank-score">
+
+-
+
+</div>
+
+<div>312 km</div>
+
+</div>
+
+<div class="rank-card">
+
+<h3>Würzburg</h3>
+
+<div
+id="scoreWuerzburg"
+class="rank-score">
+
+-
+
+</div>
+
+<div>280 km</div>
+
+</div>
+
+</section>
+
+<section class="forecast">
+
+<h2>
+7-Tage Prognose
+</h2>
+
+<div id="forecastList">
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+const BASE_SPEED = 22;
+
+const TARGETS = [
+{
+name:"Dortmund",
+distance:337,
+bearing:284
+},
+{
+name:"Dresden",
+distance:312,
+bearing:118
+},
+{
+name:"Würzburg",
+distance:280,
+bearing:208
+}
+];
+
+function toggleDetails(id){
+
+const el =
+document.getElementById(
+`details-${id}`
+);
+
+if(el.style.display==="block"){
+el.style.display="none";
+}
+else{
+el.style.display="block";
+}
+
+}
+
+function weatherIcon(code){
+
+if(code===0) return "☀️";
+
+if([1,2].includes(code))
+return "🌤️";
+
+if(code===3)
+return "☁️";
+
+if([
+51,53,55,
+61,63,65,
+80,81,82
+].includes(code))
+return "🌧️";
+
+if([
+95,96,99
+].includes(code))
+return "⛈️";
+
+return "🌥️";
+
+}
+
+function stars(score){
+
+if(score>=90) return "★★★★★";
+if(score>=75) return "★★★★☆";
+if(score>=60) return "★★★☆☆";
+if(score>=40) return "★★☆☆☆";
+
+return "★☆☆☆☆";
+
+}
+
+function scoreColor(score){
+
+if(score>=85) return "green";
+if(score>=70) return "yellow";
+if(score>=50) return "orange";
+
+return "red";
+
+}
+
+function windArrow(deg){
+
+const windTo =
+(deg+180)%360;
+
+const arrows =
+
+[
+"↑",
+"↗",
+"→",
+"↘",
+"↓",
+"↙",
+"←",
+"↖"
+];
+
+return arrows[
+Math.round(
+windTo/45
+)%8
+];
+
+}
+
+function directionDifference(
+windDir,
+bearing
+){
+
+const windTo =
+(windDir+180)%360;
+
+let diff =
+Math.abs(
+windTo-bearing
+);
+
+if(diff>180){
+
+diff =
+360-diff;
+
+}
+
+return diff;
+
+}
+
+function windClass(diff){
+
+if(diff<=20){
+
+return {
+label:
+"🚀 Perfekter Rückenwind",
+points:45
+};
+
+}
+
+if(diff<=45){
+
+return {
+label:
+"✅ Rückenwind",
+points:30
+};
+
+}
+
+if(diff<=70){
+
+return {
+label:
+"🙂 Leichter Rückenwind",
+points:15
+};
+
+}
+
+if(diff<=110){
+
+return {
+label:
+"➡️ Seitenwind",
+points:0
+};
+
+}
+
+if(diff<=140){
+
+return {
+label:
+"⚠️ Leichter Gegenwind",
+points:-20
+};
+
+}
+
+return {
+label:
+"❌ Starker Gegenwind",
+points:-45
+};
+
+}
+
+function windStrengthScore(
+wind
+){
+
+if(wind<5){
+
+return 0;
+
+}
+
+if(wind<=15){
+
+return 15;
+
+}
+
+if(wind<=25){
+
+return 30;
+
+}
+
+if(wind<=35){
+
+return 20;
+
+}
+
+return 5;
+
+}
+
+function temperatureScore(
+tempMax
+){
+
+if(
+tempMax>=15 &&
+tempMax<=25
+){
+
+return 15;
+
+}
+
+if(
+tempMax>=10 &&
+tempMax<15
+){
+
+return 5;
+
+}
+
+if(tempMax>30){
+
+return -15;
+
+}
+
+return 0;
+
+}
+
+function rideTime(
+distance,
+score
+){
+
+let speed =
+BASE_SPEED;
+
+if(score>=90){
+
+speed=26;
+
+}
+else if(score>=75){
+
+speed=24;
+
+}
+else if(score>=60){
+
+speed=23;
+
+}
+else{
+
+speed=22;
+
+}
+
+const hours =
+distance/speed;
+
+const h =
+Math.floor(hours);
+
+const m =
+Math.round(
+(hours-h)*60
+);
+
+return `${h}h ${m}min`;
+
+}
+
+async function loadWeather(){
+
+const url =
+"https://api.open-meteo.com/v1/forecast?latitude=51.3262838&longitude=10.7735367&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant&forecast_days=7&timezone=Europe/Berlin";
+
+const response =
+await fetch(url);
+
+const data =
+await response.json();
+
+render(data);
+
+}
+
+function render(data){
+
+const list =
+document.getElementById(
+"forecastList"
+);
+
+list.innerHTML = "";
+
+let overallBest = null;
+
+const targetScores = {
+Dortmund:0,
+Dresden:0,
+"Würzburg":0
+};
+
+for(let i=0;i<7;i++){
+
+const tempMax =
+data.daily.temperature_2m_max[i];
+
+const tempMin =
+data.daily.temperature_2m_min[i];
+
+const rainChance =
+data.daily
+.precipitation_probability_max[i];
+
+const rainAmount =
+data.daily
+.precipitation_sum[i];
+
+const wind =
+data.daily
+.wind_speed_10m_max[i];
+
+const windDir =
+data.daily
+.wind_direction_10m_dominant[i];
+
+const weather =
+data.daily
+.weather_code[i];
+
+const weekday =
+new Date(
+data.daily.time[i]
+)
+.toLocaleDateString(
+"de-DE",
+{
+weekday:"long"
+}
+);
+
+let dayWinner = null;
+let dayBestScore = -999;
+let dayDetails = null;
+
+TARGETS.forEach(target=>{
+
+const diff =
+directionDifference(
+windDir,
+target.bearing
+);
+
+const windDirResult =
+windClass(diff);
+
+const windDirectionPoints =
+windDirResult.points;
+
+const windStrengthPoints =
+windStrengthScore(
+wind
+);
+
+const rainChancePenalty =
+Math.round(
+rainChance*0.30
+);
+
+const rainAmountPenalty =
+Math.round(
+rainAmount*3
+);
+
+const tempPoints =
+temperatureScore(
+tempMax
+);
+
+const score =
+Math.round(
+windDirectionPoints +
+windStrengthPoints +
+tempPoints -
+rainChancePenalty -
+rainAmountPenalty
+);
+
+if(score>dayBestScore){
+
+dayBestScore =
+score;
+
+dayWinner =
+target;
+
+dayDetails = {
+
+windDirectionPoints,
+windStrengthPoints,
+rainChancePenalty,
+rainAmountPenalty,
+tempPoints,
+
+windText:
+windDirResult.label
+
+};
+
+}
+
+});
+
+targetScores[
+dayWinner.name
+] += dayBestScore;
+
+if(
+overallBest===null ||
+dayBestScore >
+overallBest.score
+){
+
+overallBest = {
+
+score:
+dayBestScore,
+
+target:
+dayWinner,
+
+day:
+weekday,
+
+wind,
+
+tempMin,
+tempMax,
+
+rainChance,
+
+weather,
+
+windText:
+dayDetails.windText,
+
+arrow:
+windArrow(
+windDir
+)
+
+};
+
+}
+
+list.innerHTML += `
+
+<div class="day">
+
+<div
+class="day-header"
+onclick="toggleDetails(${i})">
+
+<strong>
+
+${weekday}
+·
+${dayWinner.name}
+
+</strong>
+
+<strong>
+
+${dayBestScore}
+▼
+
+</strong>
+
+</div>
+
+<div class="day-meta">
+
+${weatherIcon(weather)}
+
+${tempMin}° /
+${tempMax}°
+
+·
+
+${windArrow(windDir)}
+
+${Math.round(wind)}
+km/h
+
+·
+
+☔ ${rainChance}%
+
+·
+
+${rainAmount.toFixed(1)}
+mm
+
+</div>
+
+<div class="progress">
+
+<div
+class="progress-fill
+${scoreColor(dayBestScore)}"
+
+style="
+width:
+${Math.max(
+0,
+Math.min(
+100,
+dayBestScore
+)
+)}%;
+">
+
+</div>
+
+</div>
+
+<div
+id="details-${i}"
+class="details">
+
+<div
+class="details-title">
+
+Punkteanalyse
+
+</div>
+
+<div class="wind-class">
+
+${dayDetails.windText}
+
+</div>
+
+<hr>
+
+<div class="details-row">
+
+<span>
+🧭 Windrichtung
+</span>
+
+<span>
+${dayDetails.windDirectionPoints}
+</span>
+
+</div>
+
+<div class="details-row">
+
+<span>
+💨 Windstärke
+</span>
+
+<span>
++${dayDetails.windStrengthPoints}
+</span>
+
+</div>
+
+<div class="details-row">
+
+<span>
+☔ Regenchance
+</span>
+
+<span>
+-${dayDetails.rainChancePenalty}
+</span>
+
+</div>
+
+<div class="details-row">
+
+<span>
+🌧 Regenmenge
+</span>
+
+<span>
+-${dayDetails.rainAmountPenalty}
+</span>
+
+</div>
+
+<div class="details-row">
+
+<span>
+🌡 Temperatur
+</span>
+
+<span>
+${dayDetails.tempPoints}
+</span>
+
+</div>
+
+<hr>
+
+<div class="details-row">
+
+<strong>
+Gesamt
+</strong>
+
+<strong>
+${dayBestScore}
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+document
+.getElementById(
+"scoreDortmund"
+)
+.innerText =
+Math.round(
+targetScores.Dortmund/7
+);
+
+document
+.getElementById(
+"scoreDresden"
+)
+.innerText =
+Math.round(
+targetScores.Dresden/7
+);
+
+document
+.getElementById(
+"scoreWuerzburg"
+)
+.innerText =
+Math.round(
+targetScores["Würzburg"]/7
+);
+
+document
+.getElementById(
+"bestDestination"
+)
+.innerText =
+overallBest.target.name;
+
+document
+.getElementById(
+"bestDay"
+)
+.innerText =
+overallBest.day;
+
+document
+.getElementById(
+"bestWind"
+)
+.innerText =
+Math.round(
+overallBest.wind
+);
+
+document
+.getElementById(
+"bestWindText"
+)
+.innerText =
+`${overallBest.arrow}
+${overallBest.windText}`;
+
+document
+.getElementById(
+"bestStars"
+)
+.innerText =
+stars(
+overallBest.score
+);
+
+document
+.getElementById(
+"bestScore"
+)
+.innerText =
+`${overallBest.score}
+Punkte`;
+
+document
+.getElementById(
+"bestTemp"
+)
+.innerText =
+`🌡 ${overallBest.tempMin}°
+/
+${overallBest.tempMax}°`;
+
+document
+.getElementById(
+"bestRain"
+)
+.innerText =
+`☔
+${overallBest.rainChance}%`;
+
+document
+.getElementById(
+"bestDistance"
+)
+.innerText =
+`📏
+${overallBest.target.distance}
+km`;
+
+document
+.getElementById(
+"bestRideTime"
+)
+.innerText =
+`🚴
+${rideTime(
+overallBest.target.distance,
+overallBest.score
+)}`;
+
+document
+.getElementById(
+"bestIcon"
+)
+.innerText =
+weatherIcon(
+overallBest.weather
+);
+
+let summary = "";
+
+if(
+overallBest.score>=90
+){
+
+summary =
+"Perfekte Bedingungen für eine Langstreckentour.";
+
+}
+else if(
+overallBest.score>=75
+){
+
+summary =
+"Sehr gute Bedingungen mit Rückenwind.";
+
+}
+else if(
+overallBest.score>=60
+){
+
+summary =
+"Gute Bedingungen für eine Tour.";
+
+}
+else if(
+overallBest.score>=40
+){
+
+summary =
+"Machbar, aber nicht optimal.";
+
+}
+else{
+
+summary =
+"Tour besser verschieben.";
+
+}
+
+document
+.getElementById(
+"bestSummary"
+)
+.innerText =
+summary;
+
+}
+
+loadWeather();
+
+</script>
+
+</body>
+</html>
